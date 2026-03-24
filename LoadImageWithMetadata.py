@@ -49,10 +49,6 @@ class LoadImageWithMetadata(ComfyNodeABC):
         # Call original implementation
         ret = OriginalLoadImage.load_image(self, image)
 
-        # Get the image tensor and mask from original return
-        image_tensor = ret[0]
-        mask_tensor = ret[1]
-
         # Load the original image to get metadata
         image_path = folder_paths.get_annotated_filepath(image)
         img = Image.open(image_path)
