@@ -2,16 +2,14 @@ from comfy.comfy_types import IO, ComfyNodeABC, InputTypeDict
 import json
 
 class ExtractMetadataText(ComfyNodeABC):
-    """Extract text from an rgthree Display Any node in ComfyUI workflow metadata.
-
-    Takes workflow metadata as a string input and extracts the text field
-    from a specific Display Any (rgthree) node.
-    """
-
-    DESCRIPTION = """Extract text from Display Any node in workflow metadata.
+    DESCRIPTION = """Extract text from supported text nodes in workflow metadata.
 
     Pass the workflow metadata string from LoadImageWithMetadata node
     and optionally specify the node ID.
+
+    Supported Text Nodes:
+     - Display Any (rgthree)
+     - Show Any (comfyui-easy-use)
     """
 
     CATEGORY = "image/text"
@@ -23,7 +21,7 @@ class ExtractMetadataText(ComfyNodeABC):
                 "workflow_metadata": (IO.STRING, {"tooltip": "ComfyUI workflow metadata string from LoadImageWithMetadata node"}),
             },
             "optional": {
-                "node_id": (IO.INT, {"default": 0, "tooltip": "Node ID of the Display Any (rgthree) node (0 for auto-detect)"}),
+                "node_id": (IO.INT, {"default": 0, "tooltip": "Node ID of the text node (0 for auto-detect)"}),
             }
         }
 
@@ -32,7 +30,7 @@ class ExtractMetadataText(ComfyNodeABC):
     FUNCTION = "extract"
 
     def extract(self, workflow_metadata, node_id=0):
-        """Extract text from Display Any node in workflow metadata."""
+        """Extract text from supported text nodes in workflow metadata."""
 
         # Parse workflow JSON
         try:
@@ -40,17 +38,20 @@ class ExtractMetadataText(ComfyNodeABC):
         except json.JSONDecodeError as e:
             raise ValueError(f"Invalid JSON in workflow metadata: {e}")
 
-        # Find Display Any (rgthree) node
+        # Find supported nodes
         if node_id <= 0:
-            # Auto-detect single Display Any node
+            # Auto-detect single supported node
             display_nodes = []
             for node in workflow.get("nodes", []):
-                if node.get("type") == "Display Any (rgthree)":
+                if node.get("type") in (
+                        "Display Any (rgthree)",
+                        "easy showAnything",
+                ):
                     display_nodes.append(node["id"])
 
             if len(display_nodes) != 1:
                 raise ValueError(
-                    f"Found {len(display_nodes)} Display Any (rgthree) nodes: {display_nodes}. "
+                    f"Found {len(display_nodes)} compatible nodes: {display_nodes}. "
                     "Specify node_id to choose one."
                 )
             node_id = display_nodes[0]
@@ -71,8 +72,16 @@ class ExtractMetadataText(ComfyNodeABC):
 
         if len(widgets_values) != 1:
             raise ValueError(
-                f"Display Any node {node_id} has {len(widgets_values)} widget values. "
+                f"Node {node_id} has {len(widgets_values)} widget values. "
                 "Expected exactly one text field."
             )
+        ret = widgets_values[0]
 
-        return (widgets_values[0],)
+        # Show Any (comfyui-easy-use) node stores the text inside an extra
+        # layer of list (Display Any (rgthree) does not do this). Unpack it if
+        # it is the only entry - anything more complex we will leave to the
+        # user to deal with:
+        if isinstance(ret, list) and len(ret) == 1:
+            ret = ret[0]
+
+        return (ret,)

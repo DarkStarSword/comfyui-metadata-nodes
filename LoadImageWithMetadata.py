@@ -38,7 +38,10 @@ class LoadImageWithMetadata(ComfyNodeABC):
     try:
         RETURN_NAMES = (*OriginalLoadImage.RETURN_NAMES, "workflow_metadata")
     except AttributeError:
-        RETURN_NAMES = (None,)  # RETURN_NAMES appears to be optional
+        # RETURN_NAMES appears to be optional, fall back to using the return
+        # types to be consistent with the original, but still name our new
+        # return type since "STRING" isn't particularly meaningful:
+        RETURN_NAMES = (*OriginalLoadImage.RETURN_TYPES, "workflow_metadata")
 
     FUNCTION = "load_image"
     OUTPUT_NODE = True
