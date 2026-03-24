@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfyui-metadata-nodes"
+version = "0.1.0"
+description = "ComfyUI custom nodes for preserving and extracting workflow metadata"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Ian", email = "ian@example.com"}
+]
+keywords = ["comfyui", "custom-nodes", "metadata", "png", "workflow"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Graphics",
+]
+
+[project.urls]
+Homepage = "https://github.com/ian/comfyui-metadata-nodes"
+Documentation = "https://github.com/ian/comfyui-metadata-nodes"
+
+[tool.setuptools.packages.find]
+include = ["comfyui-metadata-nodes*"]
