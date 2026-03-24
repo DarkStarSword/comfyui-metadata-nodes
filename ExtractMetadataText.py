@@ -50,8 +50,8 @@ class ExtractMetadataText(ComfyNodeABC):
 
             if len(display_nodes) != 1:
                 raise ValueError(
-                    f"Found {len(display_nodes)} Display Any (rgthree) nodes. "
-                    "Specify --node_id explicitly or ensure only one exists."
+                    f"Found {len(display_nodes)} Display Any (rgthree) nodes: {display_nodes}. "
+                    "Specify node_id to choose one."
                 )
             node_id = display_nodes[0]
 
