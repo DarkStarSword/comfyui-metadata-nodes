@@ -5,18 +5,18 @@ Extracts text from rgthree Display Any nodes embedded in ComfyUI PNG metadata.
 """
 
 # Import custom nodes
-from .ExtractDisplayAnyText import ExtractDisplayAnyText
+from .ExtractMetadataText import ExtractMetadataText
 from .LoadImageWithMetadata import LoadImageWithMetadata
 
 # Register node classes
 NODE_CLASS_MAPPINGS = {
-    "ExtractDisplayAnyText": ExtractDisplayAnyText,
+    "ExtractMetadataText": ExtractMetadataText,
     "LoadImageWithMetadata": LoadImageWithMetadata,
 }
 
 # Optional: Categories mapping for better organization
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "ExtractDisplayAnyText": "Extract Display Any Text",
+    "ExtractMetadataText": "Extract Metadata Text",
     "LoadImageWithMetadata": "Load Image with Metadata",
 }
 
