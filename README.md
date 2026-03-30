@@ -38,7 +38,7 @@ Supported text nodes:
 
 ## Node IDs
 
-When multiple Display Any nodes are present, you'll need to specify the node ID manually. The error message will show the discovered node IDs.
+When multiple supported text nodes are present, you'll need to specify the node ID manually. The error message will show the discovered node IDs.
 
 ## License
 
