@@ -8,6 +8,7 @@ class ExtractMetadataText(ComfyNodeABC):
     and optionally specify the node ID.
 
     Supported Text Nodes:
+     - CLIP Text Encode (Prompt)
      - Display Any (rgthree)
      - Show Any (comfyui-easy-use)
     """
@@ -44,6 +45,7 @@ class ExtractMetadataText(ComfyNodeABC):
             display_nodes = []
             for node in workflow.get("nodes", []):
                 if node.get("type") in (
+                        "CLIPTextEncode",
                         "Display Any (rgthree)",
                         "easy showAnything",
                 ):
