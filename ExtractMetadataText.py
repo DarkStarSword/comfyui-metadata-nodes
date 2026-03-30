@@ -7,10 +7,8 @@ class ExtractMetadataText(ComfyNodeABC):
     Pass the workflow metadata string from LoadImageWithMetadata node
     and optionally specify the node ID.
 
-    Supported Text Nodes:
-     - CLIP Text Encode (Prompt)
-     - Display Any (rgthree)
-     - Show Any (comfyui-easy-use)
+    Supported text nodes include CLIP Text Encode (Prompt), Display Any (rgthree),
+    and Show Any (comfyui-easy-use).
     """
 
     CATEGORY = "image/text"

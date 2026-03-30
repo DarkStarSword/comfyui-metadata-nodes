@@ -1,7 +1,7 @@
 """
 ComfyUI Custom Nodes for Image Metadata Extraction
 
-Extracts text from rgthree Display Any nodes embedded in ComfyUI PNG metadata.
+Extracts text from supported text nodes embedded in ComfyUI PNG metadata.
 """
 
 # Import custom nodes
